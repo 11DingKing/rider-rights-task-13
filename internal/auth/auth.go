@@ -186,7 +186,7 @@ func (s *Store) Login(username, password string, ttl time.Duration, now time.Tim
 	}
 	expires, err := sessionExpiration(now, ttl)
 	if err != nil {
-		return User{}, "", time.Time{}, err
+		return User{}, "", time.Time{}, fmt.Errorf("create session expiry: %w", err)
 	}
 	s.mu.Lock()
 	s.data.Sessions = append(s.data.Sessions, Session{ID: token[:16], UserID: user.ID, TokenHash: tokenHash(token), ExpiresAt: expires})
