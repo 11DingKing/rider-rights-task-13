@@ -34,6 +34,10 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 		writeError(w, "", http.StatusUnauthorized, "INVALID_CREDENTIALS", "用户名或密码错误")
 		return
 	}
+	if errors.Is(err, auth.ErrInvalidSessionTTL) {
+		writeError(w, "", http.StatusInternalServerError, "INVALID_SESSION_TTL", "会话时长配置无效")
+		return
+	}
 	if err != nil {
 		writeError(w, "", http.StatusInternalServerError, "AUTH_STORE_ERROR", err.Error())
 		return

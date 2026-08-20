@@ -20,6 +20,11 @@ var (
 	ErrSessionExpired     = errors.New("session expired")
 	ErrSessionRevoked     = errors.New("session revoked")
 	ErrForbidden          = errors.New("forbidden")
+	// ErrInvalidSessionTTL is returned when a session is created with a
+	// non-positive lifetime. A zero or negative TTL would produce a token
+	// that is already expired the instant it is issued, so the session is
+	// refused before anything is written to the store.
+	ErrInvalidSessionTTL = errors.New("session ttl must be positive")
 )
 
 type Role string
